@@ -1,0 +1,87 @@
+{% autoescape on %}
+<!-- optional hidden preheader so inbox preview looks tidy -->
+<span style="display:none!important;visibility:hidden;opacity:0;color:transparent;height:0;width:0;overflow:hidden;">
+  New Job: {{ job.title|default:"Opportunity" }} at {{ job.company|default:"IIC Lakshya" }}
+</span>
+
+<div style="margin:0;padding:0;background:#f6f7fb;">
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+    <tr>
+      <td align="center" style="padding:20px;">
+        <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="max-width:740px;background:#ffffff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <tr>
+            <td style="padding:24px 24px 8px 24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;">
+              <h2 style="margin:0 0 10px;color:#1e3a8a;font-size:24px;line-height:1.35;">
+                {{ job.company|default:"IIC Lakshya" }} — New Job Posted: {{ job.title|default:"Opportunity" }}
+              </h2>
+              <p style="margin:0 0 16px;color:#374151;font-weight:600;font-size:15px;">
+                {{ job.company|default:"IIC Lakshya" }}
+              </p>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:0 24px 8px 24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse;">
+                <tr>
+                  <td style="padding:10px 0;width:220px;color:#111827;font-weight:700;">Position:</td>
+                  <td style="padding:10px 0;color:#111827;">{{ job.title|default:"-" }}</td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 0;color:#111827;font-weight:700;">Company:</td>
+                  <td style="padding:10px 0;color:#111827;">{{ job.company|default:"-" }}</td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 0;color:#111827;font-weight:700;">Location:</td>
+                  <td style="padding:10px 0;color:#111827;">{{ job.location|default:"-" }}</td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 0;color:#111827;font-weight:700;">Experience Required:</td>
+                  <td style="padding:10px 0;color:#111827;">{{ job.experience|default:"-" }}</td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 0;color:#111827;font-weight:700;">Skills / Eligibility:</td>
+                  <td style="padding:10px 0;color:#111827;">
+                    {% if job.required_skills and job.eligible_qualifications %}
+                      {{ job.required_skills }}, {{ job.eligible_qualifications }}
+                    {% elif job.required_skills %}
+                      {{ job.required_skills }}
+                    {% elif job.eligible_qualifications %}
+                      {{ job.eligible_qualifications }}
+                    {% else %}
+                      -
+                    {% endif %}
+                  </td>
+                </tr>
+                {% if job.last_date %}
+                <tr>
+                  <td style="padding:10px 0;color:#111827;font-weight:700;">Application Deadline:</td>
+                  <td style="padding:10px 0;color:#111827;">{{ job.last_date|date:"M j, Y" }}</td>
+                </tr>
+                {% endif %}
+              </table>
+            </td>
+          </tr>
+
+          <tr>
+            <td align="center" style="padding:20px 24px 8px 24px;">
+              <a href="https://iiclakshyaplacement.com" target="_blank" rel="noopener"
+                 style="display:inline-block;padding:14px 28px;border-radius:10px;background:#1d4ed8;color:#ffffff;text-decoration:none;font-weight:700;">
+                 Explore More Opportunities
+              </a>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:18px 24px 26px 24px;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;">
+              <p style="margin:0;color:#6b7280;font-size:13px;line-height:1.6;text-align:center;">
+                This is an automated notification from <strong>IIC Lakshya Placement Portal</strong>.
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</div>
+{% endautoescape %}

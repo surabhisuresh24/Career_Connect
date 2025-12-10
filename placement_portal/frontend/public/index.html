@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="Placement Portal - Your gateway to successful career opportunities"
+    />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+    />
+    <title>Placement Portal</title>
+  </head>
+
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+
+    <!-- ✅ Fix: safe share-modal script, runs only after DOM ready -->
+    <script defer>
+      document.addEventListener("DOMContentLoaded", () => {
+        const shareButton = document.getElementById("share-button");
+        const modal = document.getElementById("share-modal");
+        const closeButton = document.getElementById("close-share");
+
+        // Exit silently if no modal on page
+        if (!shareButton || !modal) return;
+
+        shareButton.addEventListener("click", () => {
+          modal.classList.add("is-open");
+        });
+
+        closeButton?.addEventListener("click", () => {
+          modal.classList.remove("is-open");
+        });
+
+        // Close modal when clicking outside
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) modal.classList.remove("is-open");
+        });
+      });
+    </script>
+  </body>
+</html>

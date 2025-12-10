@@ -1,0 +1,13 @@
+Welcome to IIC Lakshya Placement Portal
+
+Dear {{ name }},
+
+You have successfully completed your registration with IIC Lakshya.
+
+Your unique registration code:
+{{ code }}
+
+Keep this code safe — you'll need it to explore jobs and manage your profile in the portal.
+
+Warm regards,
+Team IIC Lakshya
