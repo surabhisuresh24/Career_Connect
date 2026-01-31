@@ -84,7 +84,6 @@ const AdminLogin = () => {
         
         <Box sx={{ mt: 4, textAlign: 'center' }}>
           <Typography variant="body2" color="text.secondary">
-            Demo credentials: admin / admin123
           </Typography>
         </Box>
       </Paper>
